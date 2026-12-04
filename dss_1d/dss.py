@@ -37,6 +37,7 @@ For Bruker TopSpin datasets.
 """
 
 import os
+import re
 import sys
 from decimal import Decimal, getcontext
 
@@ -135,6 +136,64 @@ def get_SWH_F1(dimensions):
     sys.exit()
 
 
+def check_carrier_jumps(zero_C, zero_N):
+    """Warn if the pulse program moves the 13C/15N carrier with fq=.
+
+    The centers printed above are for O2/O3. If a carrier is moved before
+    an indirect evolution period, that dimension is centered elsewhere.
+    """
+
+    print("\n--- Carrier jump check ---\n")
+
+    if not os.path.exists("pulseprogram"):
+        print("WARNING: pulseprogram not found. Check it by hand for fq= lines")
+        print("before using the 13C/15N centers above.")
+        return
+
+    jumps = []
+    with open("pulseprogram", errors="replace") as f:
+        for line in f:
+            code = line.split(";")[0]  # drop comments
+            # "fq=cnst23(bf ppm):f2" or a frequency list, "fq1:f2"
+            pattern = r"\b(?:fq\s*=\s*([^:]+?)|(fq\d+))\s*:\s*(f\d)"
+            for m in re.finditer(pattern, code):
+                jump = ((m.group(1) or m.group(2)).strip(), m.group(3))
+                if jump not in jumps:
+                    jumps.append(jump)
+
+    if not jumps:
+        print("No fq carrier jumps found in pulseprogram.")
+        return
+
+    with open("acqus", errors="replace") as f:
+        acqus = f.read()
+
+    block = re.search(r"##\$CNST=[^\n]*\n([^#]*)", acqus)
+    cnst = block.group(1).split() if block else []
+    zeros = {"f2": zero_C, "f3": zero_N}
+
+    print("!" * 66)
+    print("WARNING: this pulse program moves a carrier (fq).")
+    print("The O2/O3-based centers above may be WRONG for an indirect dimension.")
+    print("!" * 66)
+
+    for expr, channel in jumps:
+        m = re.fullmatch(r"cnst(\d+)\s*\(\s*bf\s+ppm\s*\)", expr)
+        bf = re.search(r"##\$BF" + channel[1:] + r"= *(\S+)", acqus)
+        zero = zeros.get(channel)
+        if m and bf and zero and int(m.group(1)) < len(cnst):
+            nominal = Decimal(cnst[int(m.group(1))])
+            freq = Decimal(bf.group(1)) * (1 + nominal * Decimal("1E-6"))
+            center = (freq - zero) / zero * Decimal("1E6")
+            print(f"  {channel}: fq={expr}  nominal {nominal} ppm"
+                  f"  ->  DSS-referenced center {center:.4f} ppm")
+        else:
+            print(f"  {channel}: {expr}  (not computed, work it out by hand)")
+
+    print("\nCheck in pulseprogram which of these is active during each")
+    print("evolution period, and use that value as -yCAR / -zCAR.")
+
+
 def calc(dimensions, SFO1, O1, SFO2, O2, SFO3, O3, DSS_ppm):
 
     getcontext().prec = 15
@@ -189,6 +248,8 @@ def calc(dimensions, SFO1, O1, SFO2, O2, SFO3, O3, DSS_ppm):
         print("13C [ppm]:", center_C)
     if center_N:
         print("15N [ppm]:", center_N)
+
+    check_carrier_jumps(zero_C, zero_N)
 
     # -----------------------------
     # ---- SR CORRECTION ----------
