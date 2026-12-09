@@ -1,4 +1,4 @@
-#!/bin/tcsh
+#!/bin/csh
 
 # --------------------------------------------------------------------
 # 1H-15N HSQC, variant with stronger solvent suppression (SOL -fl 2) for water-noisy data

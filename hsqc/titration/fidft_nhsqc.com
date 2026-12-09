@@ -1,4 +1,4 @@
-#!/bin/tcsh
+#!/bin/csh
 
 # --------------------------------------------------------------------
 # 1H-15N HSQC, titration series version (called per folder by titration_process_all.sh)

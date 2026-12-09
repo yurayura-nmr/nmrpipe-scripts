@@ -1,4 +1,4 @@
-#!/bin/tcsh
+#!/bin/csh
 
 # --------------------------------------------------------------------
 # 15N-edited NOESY-HSQC (1H(HN) x 15N x 1H): processing

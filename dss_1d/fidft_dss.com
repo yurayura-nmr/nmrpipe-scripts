@@ -1,4 +1,4 @@
-#!/bin/tcsh
+#!/bin/csh
 
 # --------------------------------------------------------------------
 # 1D 1H spectrum of DSS for chemical-shift referencing (use with dss.py)

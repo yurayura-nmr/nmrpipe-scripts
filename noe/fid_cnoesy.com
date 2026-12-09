@@ -1,4 +1,4 @@
-#!/bin/tcsh
+#!/bin/csh
 
 # --------------------------------------------------------------------
 # 13C-edited NOESY-HSQC (1H x 13C x 1H): Bruker ser -> NMRPipe .fid

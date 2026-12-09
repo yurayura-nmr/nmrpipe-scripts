@@ -1,4 +1,4 @@
-#!/bin/tcsh
+#!/bin/csh
 
 # --------------------------------------------------------------------
 # IPAP 1H-15N HSQC (for RDC / J-coupling): conversion + processing

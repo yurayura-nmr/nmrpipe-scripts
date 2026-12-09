@@ -1,4 +1,4 @@
-#!/bin/tcsh
+#!/bin/csh
 
 # --------------------------------------------------------------------
 # 1H-15N HSQC for lineshape analysis (e.g. TITAN): EM apodization, also writes .nv

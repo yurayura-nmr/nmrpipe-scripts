@@ -1,4 +1,4 @@
-#!/bin/tcsh
+#!/bin/csh
 
 # --------------------------------------------------------------------
 # HCC(CO)NH (1H(HN) x 15N x 1H (side-chain)): Bruker ser -> NMRPipe .fid
