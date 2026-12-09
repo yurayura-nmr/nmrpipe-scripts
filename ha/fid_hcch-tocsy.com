@@ -1,5 +1,12 @@
 #!/bin/csh
 
+# --------------------------------------------------------------------
+# HCCH-TOCSY (1H x 1H x 13C): Bruker ser -> NMRPipe .fid
+# EDIT for your data: -xSW/-xOBS/-xCAR (same for y, z), -xN/-xT, -decim/-dspfvs/-grpdly
+# (the values here are for our Bruker 600/700 MHz setups).
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 # dss.py will automatically calculate new center after applying SR
 
 setenv NAME hcch-tocsy

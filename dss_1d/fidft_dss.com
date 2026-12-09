@@ -1,5 +1,13 @@
 #!/bin/tcsh
 
+# --------------------------------------------------------------------
+# 1D 1H spectrum of DSS for chemical-shift referencing (use with dss.py)
+# EDIT for your data: -xSW/-xOBS/-xCAR (same for y, z), -xN/-xT, -decim/-dspfvs/-grpdly
+# (the values here are for our Bruker 600/700 MHz setups).
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 bruk2pipe -in ./fid \
   -bad 0.0 -noaswap -DMX -decim 16 -dspfvs 12 -grpdly -1  \
   -xN              8192  \

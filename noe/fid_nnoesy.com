@@ -1,5 +1,14 @@
 #!/bin/tcsh
 
+# --------------------------------------------------------------------
+# 15N-edited NOESY-HSQC (1H(HN) x 15N x 1H): Bruker ser -> NMRPipe .fid
+# Run in the experiment folder containing "ser".
+# Output: fid/${NAME}001.fid, 002, ...   Next: ft_nnoesy.com
+# EDIT for your data: -xSW/-xOBS/-xCAR (same for y, z), -xN/-xT, -decim/-dspfvs/-grpdly
+# (the values here are for our Bruker 600/700 MHz setups).
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 setenv NAME nnoesy
 
 bruk2pipe -in ./ser \

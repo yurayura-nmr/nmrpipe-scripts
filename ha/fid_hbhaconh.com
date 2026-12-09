@@ -1,5 +1,14 @@
 #!/bin/tcsh
 
+# --------------------------------------------------------------------
+# HBHA(CO)NH (1H(HN) x 15N x 1H(HA/HB)): Bruker ser -> NMRPipe .fid
+# Run in the experiment folder containing "ser".
+# Output: fid/${NAME}001.fid, 002, ...   Next: ft_hbhaconh.com
+# EDIT for your data: -xSW/-xOBS/-xCAR (same for y, z), -xN/-xT, -decim/-dspfvs/-grpdly
+# (the values here are for our Bruker 600/700 MHz setups).
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 setenv NAME hbhaconh
 
 bruk2pipe -in ser \

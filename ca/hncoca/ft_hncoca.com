@@ -1,5 +1,13 @@
 #!/bin/tcsh
 
+# --------------------------------------------------------------------
+# HN(CO)CA (1H(HN) x 15N x 13C(CA)): processing
+# Run in the same folder after fid_hncoca.com. Input: fid/${NAME}%03d.fid
+# Output: fid/${NAME}%03d.ft3 and ${NAME}.nv (for CCPN/NMRView)
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 setenv NAME hncoca
 
 rm -f fid/*.ft3

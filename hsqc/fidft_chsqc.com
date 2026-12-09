@@ -1,5 +1,13 @@
 #!/bin/tcsh
 
+# --------------------------------------------------------------------
+# 1H-13C constant-time HSQC: conversion + processing
+# EDIT for your data: -xSW/-xOBS/-xCAR (same for y, z), -xN/-xT, -decim/-dspfvs/-grpdly
+# (the values here are for our Bruker 600/700 MHz setups).
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 # 13-HSQC (constant time)
 
 bruk2pipe -verb -in ./ser \

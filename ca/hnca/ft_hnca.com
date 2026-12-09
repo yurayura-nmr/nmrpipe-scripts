@@ -1,5 +1,13 @@
 #!/bin/tcsh
 
+# --------------------------------------------------------------------
+# HNCA (1H(HN) x 15N x 13C(CA)): processing
+# Run in the same folder after fid_hnca.com. Input: fid/${NAME}%03d.fid
+# Output: fid/${NAME}%03d.ft3 and ${NAME}.nv (for CCPN/NMRView)
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 setenv NAME hnca
 
 rm -f fid/*.ft3
@@ -8,7 +16,7 @@ xyz2pipe -in fid/${NAME}%03d.fid -z               \
 | nmrPipe -fn ZTP                                 \
 | pipe2xyz -out fid/${NAME}%03d.ft3 -z -ov
 
-xyz2pipe -in fid/${NAME}%03d.ft3 -x               \ 
+xyz2pipe -in fid/${NAME}%03d.ft3 -x               \
 | nmrPipe -fn SOL                                 \
 | nmrPipe -fn SP -c 0.5 -off 0.35 -end 0.95       \
 | nmrPipe -fn ZF -auto                            \

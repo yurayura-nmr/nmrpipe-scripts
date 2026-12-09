@@ -1,5 +1,13 @@
 #!/bin/csh
 
+# --------------------------------------------------------------------
+# CC(CO)NH (1H(HN) x 15N x 13C): processing
+# Run in the same folder after fid_ccconh.com. Input: fid/${NAME}%03d.fid
+# Output: fid/${NAME}%03d.ft3 and ${NAME}.nv (for CCPN/NMRView)
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 setenv NAME ccconh
 
 rm -f fid/*.ft3

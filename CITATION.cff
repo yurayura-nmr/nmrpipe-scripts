@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these scripts, please cite them as below."
+title: "nmrpipe-scripts: NMRPipe processing scripts for biomolecular NMR"
+type: software
+authors:
+  - family-names: Walinda
+    given-names: Erik
+    affiliation: "Kyoto University, Graduate School of Medicine"
+repository-code: "https://github.com/yurayura-nmr/nmrpipe-scripts"
+license: MIT

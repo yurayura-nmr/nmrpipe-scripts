@@ -69,7 +69,4 @@ Replace the old value with your new one and run the script again to apply the ne
 
 🎉 Great! Your spectrum is now correctly phased. You can already read in the file into ccpNmr analysis or other software.
 
-It is possible that you also need to adjust `p1` (not only `p1`). That is not yet covered, but can be added later. 
-
-➡️ Ready for **baseline correction, peak picking, or more processing**? 
-Let me know if you'd like to continue to Part 3.
+It is possible that you also need to adjust `p1` (not only `p1`). That is not yet covered, but can be added later.

@@ -1,5 +1,11 @@
 #!/bin/csh
 
+# --------------------------------------------------------------------
+# HCCH-TOCSY (1H x 1H x 13C): processing
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 setenv NAME hcch-tocsy
 
 rm -f fid/*.ft3

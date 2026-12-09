@@ -1,5 +1,11 @@
 #!/bin/tcsh
 
+# --------------------------------------------------------------------
+# HBHANH: processing
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 setenv NAME hbhanh
 
 rm -f fid/*.ft3

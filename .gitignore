@@ -1,0 +1,20 @@
+# NMR data (large, not part of the scripts)
+*.fid
+*.ft1
+*.ft2
+*.ft3
+*.ucsf
+*.nv
+ser
+fid/
+
+# keep example data explicitly tracked
+!dss_1d/example_data_dss.zip
+
+# OS / editor / Python
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.idea/
+.vscode/

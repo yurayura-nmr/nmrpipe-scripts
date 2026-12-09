@@ -1,5 +1,13 @@
 #!/bin/csh
 
+# --------------------------------------------------------------------
+# 1H-15N HSQC for TITAN titration analysis: conversion + processing, also writes .nv
+# EDIT for your data: -xSW/-xOBS/-xCAR (same for y, z), -xN/-xT, -decim/-dspfvs/-grpdly
+# (the values here are for our Bruker 600/700 MHz setups).
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 setenv NAME nhsqc_1.5eq
 
 bruk2pipe -in ser \

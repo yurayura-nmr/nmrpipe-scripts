@@ -1,5 +1,11 @@
 #!/bin/csh
 
+# --------------------------------------------------------------------
+# 1H-15N heteronuclear NOE: processing of one plane (see usage below)
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 # Execute this in fid folder.
 # For example ./ft_hnNOE.com 1 for reference
 # and ~ 2 for NOE

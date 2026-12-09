@@ -1,5 +1,12 @@
 #!/bin/tcsh
 
+# --------------------------------------------------------------------
+# HBHANH: Bruker ser -> NMRPipe .fid
+# EDIT for your data: -xSW/-xOBS/-xCAR (same for y, z), -xN/-xT, -decim/-dspfvs/-grpdly
+# (the values here are for our Bruker 600/700 MHz setups).
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 setenv NAME hbhanh
 
 bruk2pipe -verb -in ./ser \

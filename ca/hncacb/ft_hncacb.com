@@ -1,5 +1,13 @@
 #!/bin/tcsh
 
+# --------------------------------------------------------------------
+# HNCACB (1H(HN) x 15N x 13C(CA/CB)): processing
+# Run in the same folder after fid_hncacb.com. Input: fid/${NAME}%03d.fid
+# Output: fid/${NAME}%03d.ft3 and ${NAME}.nv (for CCPN/NMRView)
+# Also check for your data: phases (PS -p0/-p1), apodization (SP), EXT limits.
+# Requires NMRPipe and csh/tcsh. https://github.com/yurayura-nmr/nmrpipe-scripts
+# --------------------------------------------------------------------
+
 # Make sure 13C projection has the alanine Cbetas at the top and the positive/negative overlaps at the bottom.
 # TROSY version -p0 0 in -z
 
